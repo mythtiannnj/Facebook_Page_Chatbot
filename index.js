@@ -70,7 +70,6 @@ const setupMenu = async () => {
   }
 };
 
-// Debounce watcher to avoid rapid re-triggers
 let watchTimer = null;
 const debouncedSetupMenu = () => {
   clearTimeout(watchTimer);
@@ -107,7 +106,6 @@ app.get('/webhook', (req, res) => {
 app.post('/webhook', async (req, res) => {
   if (req.body.object !== 'page') return res.sendStatus(404);
 
-  // Respond immediately, process events asynchronously
   res.status(200).send('EVENT_RECEIVED');
 
   const events = (req.body.entry || []).flatMap(entry => entry.messaging || []);
@@ -142,7 +140,6 @@ const start = async () => {
   }
 };
 
-// Graceful shutdown
 process.on('SIGINT', () => {
   console.log('\nShutting down...');
   process.exit(0);
