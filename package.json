@@ -1,12 +1,19 @@
 {
   "name": "nodejs",
   "version": "1.0.0",
-  "description": "",
+  "description": "Facebook Messenger bot with Express webhook",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "messenger",
+    "bot",
+    "webhook",
+    "express"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
